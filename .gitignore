@@ -13,3 +13,5 @@ crash.log
 .pytest_cache/
 .coverage
 htmlcov/
+
+backups/
