@@ -1,0 +1,13 @@
+.git
+.github
+.venv
+__pycache__
+.pytest_cache
+*.pyc
+.env
+*.pem
+*.key
+.terraform
+*.tfstate
+*.tfstate.*
+*.tfvars

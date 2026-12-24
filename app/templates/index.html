@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GreenGrid Energy Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>GreenGrid Energy</h1>
+    <p>Solar Farm Operations & Reliability Portal</p>
+</header>
+
+<main>
+
+    <section class="summary">
+
+        <div class="card">
+            <h3>Total Facilities</h3>
+            <h2 id="totalFacilities">Loading...</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Generation</h3>
+            <h2 id="totalGeneration">Loading...</h2>
+        </div>
+
+        <div class="card">
+            <h3>Offline Facilities</h3>
+            <h2 id="offlineFacilities">Loading...</h2>
+        </div>
+
+    </section>
+
+    <h2>Solar Facility Monitoring</h2>
+
+    <section id="facilities" class="facilities"></section>
+
+    <section class="health">
+        <h3>Application Information</h3>
+        <p>Application Health: <span id="healthStatus">Checking...</span></p>
+        <p>Application Version: {{ version }}</p>
+    </section>
+
+</main>
+
+<footer>
+    <p>GreenGrid Energy | Solar Operations Dashboard</p>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
