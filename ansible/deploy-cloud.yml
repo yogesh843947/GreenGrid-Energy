@@ -1,0 +1,38 @@
+---
+- name: Prepare GreenGrid Cloud Server
+  hosts: greengrid
+  become: true
+  gather_facts: true
+
+  tasks:
+    - name: Install required packages
+      ansible.builtin.apt:
+        name:
+          - docker.io
+          - curl
+          - git
+          - python3
+        state: present
+        update_cache: true
+
+    - name: Enable Docker service
+      ansible.builtin.systemd:
+        name: docker
+        enabled: true
+        state: started
+
+    - name: Create application directory
+      ansible.builtin.file:
+        path: /opt/greengrid
+        state: directory
+        mode: '0755'
+
+    - name: Verify Docker installation
+      ansible.builtin.command: docker --version
+      register: docker_result
+      changed_when: false
+
+    - name: Display Docker version
+      ansible.builtin.debug:
+        var: docker_result.stdout
+

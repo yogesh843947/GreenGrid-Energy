@@ -1,0 +1,6 @@
+[greengrid]
+greengrid-server ansible_host=REPLACE_WITH_EC2_PUBLIC_IP
+
+[greengrid:vars]
+ansible_user=ubuntu
+ansible_python_interpreter=/usr/bin/python3
