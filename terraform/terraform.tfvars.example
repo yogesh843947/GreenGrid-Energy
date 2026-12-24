@@ -1,0 +1,23 @@
+aws_region        = "ap-south-1"
+availability_zone = "ap-south-1a"
+
+instance_type = "t3.micro"
+
+# Replace with an approved AMI from your AWS account.
+ami_id = "REPLACE_WITH_APPROVED_AMI_ID"
+
+# Replace with your approved administrator IP.
+admin_cidr = "192.0.2.10/32"
+
+# Replace with your approved application access range.
+app_access_cidr = "192.0.2.10/32"
+
+# Must already exist and be approved by your administrator.
+instance_profile_name = "REPLACE_WITH_APPROVED_INSTANCE_PROFILE"
+
+common_tags = {
+  Project     = "GreenGrid-Energy"
+  Team        = "GreenGrid"
+  Environment = "Training"
+  ManagedBy   = "Terraform"
+}
