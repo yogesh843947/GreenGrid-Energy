@@ -1,0 +1,30 @@
+discovery.docker "containers" {
+  host = "unix:///var/run/docker.sock"
+}
+
+discovery.relabel "greengrid" {
+  targets = discovery.docker.containers.targets
+
+  rule {
+    source_labels = ["__meta_docker_container_name"]
+    regex         = "/greengrid-app"
+    action        = "keep"
+  }
+
+  rule {
+    target_label = "job"
+    replacement  = "greengrid-energy"
+  }
+}
+
+loki.source.docker "greengrid" {
+  host       = "unix:///var/run/docker.sock"
+  targets    = discovery.relabel.greengrid.output
+  forward_to = [loki.write.local.receiver]
+}
+
+loki.write "local" {
+  endpoint {
+    url = "http://parkease-loki:3100/loki/api/v1/push"
+  }
+}

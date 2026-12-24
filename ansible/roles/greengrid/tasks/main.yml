@@ -1,0 +1,47 @@
+---
+- name: Install required system packages
+  ansible.builtin.apt:
+    name:
+      - curl
+      - git
+      - python3
+      - python3-pip
+      - ca-certificates
+    state: present
+    update_cache: false
+  when: ansible_os_family == "Debian"
+
+- name: Verify Docker is installed
+  ansible.builtin.command: docker --version
+  register: docker_version
+  changed_when: false
+
+- name: Display Docker version
+  ansible.builtin.debug:
+    var: docker_version.stdout
+
+- name: Create GreenGrid deployment directory
+  ansible.builtin.file:
+    path: /opt/greengrid
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+
+- name: Verify GreenGrid Docker container is running
+  ansible.builtin.command: docker inspect -f '{{ "{{.State.Running}}" }}' greengrid-app
+  register: container_status
+  changed_when: false
+  failed_when: container_status.rc != 0 or container_status.stdout != "true"
+
+- name: Verify GreenGrid application health
+  ansible.builtin.uri:
+    url: http://127.0.0.1:5001/health
+    method: GET
+    status_code: 200
+    return_content: true
+  register: health_result
+
+- name: Display application health
+  ansible.builtin.debug:
+    var: health_result.json
